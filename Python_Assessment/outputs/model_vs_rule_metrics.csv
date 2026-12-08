@@ -1,0 +1,7 @@
+system,approach_type,accuracy,precision,recall_sensitivity,specificity,f1_score,roc_auc,tn,fp,fn,tp
+Rule 1: Chol > 240 mg/dL,Static Rule-Based,0.6066,0.5909,0.4643,0.7273,0.52,0.5958,24,9,15,13
+Rule 2: Chol > 240 OR BP > 140,Static Rule-Based,0.6066,0.5667,0.6071,0.6061,0.5862,0.6066,20,13,11,17
+Rule 3: Multi-Factor Heuristic (>=2 flags),Static Rule-Based,0.7541,0.697,0.8214,0.697,0.7541,0.7857,23,10,5,23
+Logistic Regression,Data-Driven Predictive Model,0.8689,0.8125,0.9286,0.8182,0.8667,0.9675,27,6,2,26
+Random Forest,Data-Driven Predictive Model,0.8689,0.8333,0.8929,0.8485,0.8621,0.96,28,5,3,25
+Gradient Boosting,Data-Driven Predictive Model,0.918,0.871,0.9643,0.8788,0.9153,0.9621,29,4,1,27

@@ -1,0 +1,195 @@
+{
+  "train_size": 242,
+  "test_size": 61,
+  "test_positive_cases": 28,
+  "test_negative_cases": 33,
+  "best_model_name": "Logistic Regression",
+  "cv_summary": {
+    "Logistic Regression": {
+      "cv_accuracy_mean": 0.8512,
+      "cv_accuracy_std": 0.009,
+      "cv_recall_mean": 0.7921,
+      "cv_roc_auc_mean": 0.9036,
+      "cv_roc_auc_std": 0.0131
+    },
+    "Random Forest": {
+      "cv_accuracy_mean": 0.8056,
+      "cv_accuracy_std": 0.029,
+      "cv_recall_mean": 0.7466,
+      "cv_roc_auc_mean": 0.8831,
+      "cv_roc_auc_std": 0.0243
+    },
+    "Gradient Boosting": {
+      "cv_accuracy_mean": 0.7976,
+      "cv_accuracy_std": 0.0352,
+      "cv_recall_mean": 0.7921,
+      "cv_roc_auc_mean": 0.8782,
+      "cv_roc_auc_std": 0.0195
+    }
+  },
+  "metrics_table": [
+    {
+      "system": "Rule 1: Chol > 240 mg/dL",
+      "approach_type": "Static Rule-Based",
+      "accuracy": 0.6066,
+      "precision": 0.5909,
+      "recall_sensitivity": 0.4643,
+      "specificity": 0.7273,
+      "f1_score": 0.52,
+      "roc_auc": 0.5958,
+      "tn": 24,
+      "fp": 9,
+      "fn": 15,
+      "tp": 13
+    },
+    {
+      "system": "Rule 2: Chol > 240 OR BP > 140",
+      "approach_type": "Static Rule-Based",
+      "accuracy": 0.6066,
+      "precision": 0.5667,
+      "recall_sensitivity": 0.6071,
+      "specificity": 0.6061,
+      "f1_score": 0.5862,
+      "roc_auc": 0.6066,
+      "tn": 20,
+      "fp": 13,
+      "fn": 11,
+      "tp": 17
+    },
+    {
+      "system": "Rule 3: Multi-Factor Heuristic (>=2 flags)",
+      "approach_type": "Static Rule-Based",
+      "accuracy": 0.7541,
+      "precision": 0.697,
+      "recall_sensitivity": 0.8214,
+      "specificity": 0.697,
+      "f1_score": 0.7541,
+      "roc_auc": 0.7857,
+      "tn": 23,
+      "fp": 10,
+      "fn": 5,
+      "tp": 23
+    },
+    {
+      "system": "Logistic Regression",
+      "approach_type": "Data-Driven Predictive Model",
+      "accuracy": 0.8689,
+      "precision": 0.8125,
+      "recall_sensitivity": 0.9286,
+      "specificity": 0.8182,
+      "f1_score": 0.8667,
+      "roc_auc": 0.9675,
+      "tn": 27,
+      "fp": 6,
+      "fn": 2,
+      "tp": 26
+    },
+    {
+      "system": "Random Forest",
+      "approach_type": "Data-Driven Predictive Model",
+      "accuracy": 0.8689,
+      "precision": 0.8333,
+      "recall_sensitivity": 0.8929,
+      "specificity": 0.8485,
+      "f1_score": 0.8621,
+      "roc_auc": 0.96,
+      "tn": 28,
+      "fp": 5,
+      "fn": 3,
+      "tp": 25
+    },
+    {
+      "system": "Gradient Boosting",
+      "approach_type": "Data-Driven Predictive Model",
+      "accuracy": 0.918,
+      "precision": 0.871,
+      "recall_sensitivity": 0.9643,
+      "specificity": 0.8788,
+      "f1_score": 0.9153,
+      "roc_auc": 0.9621,
+      "tn": 29,
+      "fp": 4,
+      "fn": 1,
+      "tp": 27
+    }
+  ],
+  "risk_stratification": [
+    {
+      "risk_tier": "Low Risk (<0.30)",
+      "patient_count": 24,
+      "actual_disease_cases": 1,
+      "observed_disease_rate": 0.041666666666666664,
+      "mean_predicted_prob": 0.0898,
+      "cohort_share_pct": 39.34,
+      "observed_disease_rate_pct": 4.17
+    },
+    {
+      "risk_tier": "Moderate Risk (0.30-0.70)",
+      "patient_count": 14,
+      "actual_disease_cases": 5,
+      "observed_disease_rate": 0.35714285714285715,
+      "mean_predicted_prob": 0.5241,
+      "cohort_share_pct": 22.95,
+      "observed_disease_rate_pct": 35.71
+    },
+    {
+      "risk_tier": "High Risk (>=0.70)",
+      "patient_count": 23,
+      "actual_disease_cases": 22,
+      "observed_disease_rate": 0.9565217391304348,
+      "mean_predicted_prob": 0.9095,
+      "cohort_share_pct": 37.7,
+      "observed_disease_rate_pct": 95.65
+    }
+  ],
+  "top_rf_features": [
+    {
+      "feature": "cat__thal_3",
+      "importance": 0.0912
+    },
+    {
+      "feature": "cat__cp_4",
+      "importance": 0.0805
+    },
+    {
+      "feature": "cat__thal_7",
+      "importance": 0.0799
+    },
+    {
+      "feature": "cat__ca_0",
+      "importance": 0.0717
+    },
+    {
+      "feature": "num__oldpeak",
+      "importance": 0.0684
+    },
+    {
+      "feature": "num__age_adjusted_max_hr",
+      "importance": 0.0634
+    },
+    {
+      "feature": "num__hr_deficit",
+      "importance": 0.0608
+    },
+    {
+      "feature": "num__thalach_iqr_capped",
+      "importance": 0.0583
+    },
+    {
+      "feature": "num__bp_chol_index",
+      "importance": 0.0438
+    },
+    {
+      "feature": "num__age",
+      "importance": 0.0437
+    },
+    {
+      "feature": "num__trestbps",
+      "importance": 0.0372
+    },
+    {
+      "feature": "num__chol_iqr_capped",
+      "importance": 0.0371
+    }
+  ]
+}

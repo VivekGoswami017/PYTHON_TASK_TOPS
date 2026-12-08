@@ -1,0 +1,4 @@
+risk_tier,patient_count,actual_disease_cases,observed_disease_rate,mean_predicted_prob,cohort_share_pct,observed_disease_rate_pct
+Low Risk (<0.30),24,1,0.041666666666666664,0.0898,39.34,4.17
+Moderate Risk (0.30-0.70),14,5,0.35714285714285715,0.5241,22.95,35.71
+High Risk (>=0.70),23,22,0.9565217391304348,0.9095,37.7,95.65
